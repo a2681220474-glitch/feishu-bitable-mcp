@@ -1,93 +1,68 @@
 # Changelog
 
-## Browser acceptance and worksheet targets — unreleased
+## 0.2.0 — 2026-12-03
 
-- Fix false write-policy rejection when an authorized workbook URL is narrowed to
-  one of its worksheets with `sheet=`. Sheet-only grants cannot widen to a workbook,
-  another worksheet, or another workbook; the payload stays bound to the selected sheet.
-- Add six regression cases covering values, append and formatting through confirmation
-  and dispatch, including rejection of mismatched worksheet IDs before any write.
-- Refresh the three README translations and onboarding/validation documentation with
-  dated browser OAuth evidence. Add a deployment acceptance checklist distinguishing
-  Mock coverage, actual resource operations, identity lifecycle and two-user testing.
-- Document live browser validation of all 15 bounded operations and two real Feishu
-  identities: private-resource denial and actor-specific receipts. Expired previews
-  and snapshot conflicts were rejected through the original OAuth connection.
-  Real personal revocation/reconnection was not exercised and is not a merge gate;
-  it remains mock-covered only. No stable release is implied.
+### Access and resource support
 
-## Base and Wiki entrypoints — unreleased
+- Add personal Feishu OAuth through the FastMCP SDK proxy: client registration,
+  consent, PKCE, encrypted state, refresh and per-request user credentials.
+  Preserve application identity without falling back between identities.
+- Retain four Bitable read tools; add Wiki/resource resolution, paginated Docx blocks,
+  online Sheets metadata/ranges/formulas, and bounded Drive XLSX reads.
+- Accept Base and Wiki roots, discover visible tables, and preserve validated table/view
+  selections. Never guess a write target when the URL does not select a table.
+- Add setup/doctor guidance and Chinese, English and Japanese installation instructions.
+  Distribute a wheel, source archive and SHA256 checksums through GitHub Releases.
 
-- Accept bare Base roots and Wiki Base links in Bitable read tools. List accessible
-  tables when selection is needed; only a single visible table may be selected for reads.
-- Preserve validated table/view parameters through Wiki resolution and reject duplicate
-  or malformed identifiers before requesting data.
-- Resolve Wiki mutation targets before checking the exact direct-resource write policy.
-  Never choose a write table implicitly; preview, actual-grant checks and durable receipts remain required.
-- Exercise document, Sheets, Base/Wiki discovery, explicit-table records and Drive XLSX
-  against authorized test resources with a private CLI transport. Browser OAuth acceptance
-  remains separate; no production resource is used for validation.
-- Add an explicit DCR-only deployment option for proxy/fake-DNS environments where
-  SDK SSRF checks reject CIMD metadata fetching. Keep CIMD enabled by default and retain
-  PKCE, consent, redirect restrictions and all SDK network protections.
+### Optional guarded changes
 
-## Granular-scope compatibility and live validation — unreleased
+- Add prepare_change, commit_change and get_change_status for 15 named operations:
+  bounded Bitable record create/update and basic Base/table/field creation; Docx
+  creation/text insertion/replacement; Sheets creation/worksheets/values/formulas/
+  append/basic formatting; XLSX creation and restricted cell edits.
+- Keep all writes disabled by default. Require actual granted scopes, operation/resource
+  allowlists, actor/content-bound previews and explicit confirmation. No deletion,
+  arbitrary API or shell tools are exposed.
+- Persist single-dispatch receipts and cross-process resource leases. Unknown outcomes
+  stop writes until offline reconciliation; previews expire and snapshots are rechecked.
+- Preserve unrelated OOXML parts during supported XLSX edits. Same-token overwrite
+  remains experimental, separately configured and disabled by default.
 
-- Add Base v3 reads for actually granted base:record:read when legacy read scopes are
-  absent. Preserve matrices/metadata and bind offset/revision cursors to user/table/view.
-  Keep the existing application/legacy path; never fall back between identities.
-- Accept configured granular read scopes and the live-verified sheets:spreadsheet:write_only
-  alternative, retaining opt-in operation/resource policy and confirmation requirements.
-- Return usable direct URLs and read-policy-filtered table URLs from Wiki resolution.
-- Verify 15 named operations with 18 successful changes on explicitly authorized test
-  resources, using MCP business tools and a private CLI-authenticated transport. Read back
-  data, verify formulas and XLSX preservation. No deletion or app-permission changes.
-- Public HTTP/ChatGPT browser OAuth acceptance remains pending. No original private
-  service, existing tunnel, published release asset or business resource was modified.
+### Compatibility and fixes
 
-See docs/live-validation.md for the exact method and limits. Private links/data stay out
-of Git. Historical release and prior Mock-only validation statements below describe
-their respective snapshots, not this post-rc1 development state.
+- Support granular user base:record:read with Base v3 reads, preserving raw matrix and
+  metadata. Bind pagination to user/table/view/revision, with an explicit page-size cap.
+- Accept the live-verified granular Sheets write scope while retaining all write gates.
+- Allow worksheet-specific URLs under an already-authorized workbook; sheet-only grants
+  cannot widen and payload worksheet IDs cannot escape the confirmed target.
+- Add bounded read retries, concurrency/deadline handling and macOS/Windows onboarding CI.
+- Update FastMCP to 4.1.6 and dependency floors/hash lock for dnspython 2.9.2 and
+  opentelemetry-api 1.45.2 security fixes.
 
-## Post-rc1 development — unreleased
+### Validation and limits
 
-- Raise existing transitive dependency floors to dnspython 2.9.2 and opentelemetry-api
-  1.45.2, regenerate hashes, and protect both locked and ordinary installs against
-  [CVE-2026-128089](https://github.com/rthalley/dnspython/security/advisories/GHSA-vvf4-9x63-8xvv)
-  and [CVE-2026-126360](https://github.com/open-telemetry/opentelemetry-python/security/advisories/GHSA-mf5v-w3w3-f6cg).
-- Add opt-in named changes across Bitable, Docx, online Sheets and Drive XLSX through
-  prepare_change / commit_change / get_change_status. Existing read-only defaults stay intact.
-- Separate operation/resource allowlists and actual user-granted scopes; do not infer
-  write grants from requested configuration or fall back to application credentials.
-- Persist single-dispatch receipts and resource leases in private SQLite storage, bind
-  previews to actor/content/expiry, check optimistic snapshots, and hold uncertain outcomes.
-- Add offline operator reconciliation without making old request IDs retryable.
-- Bound batch sizes, cells and basic styles; insert rows explicitly for Sheets append.
-  Preserve unrelated OOXML parts during XLSX edits and refuse unsupported workbooks.
-- Keep same-token XLSX overwrite experimental and separately gated; the transport follows
-  official CLI source, with no claim of verified Drive version-history behavior.
+- 380 mock tests, Ruff, source/wheel builds and independently installed-wheel checks pass.
+  CI covers Python 3.11–3.13, resolved/locked dependencies, macOS/Windows onboarding
+  and public-advisory dependency auditing.
+- Live ChatGPT browser OAuth checks cover four resource reads and all 15 operation
+  types / 17 successful business requests with read-back. Two real Feishu identities
+  passed private-resource and receipt isolation. Expired previews and snapshot conflicts
+  were rejected; an additional approved formatting write established the conflict.
+- A separate November 18 CLI-authenticated test transport exercised the business APIs;
+  it is not the product's authentication backend. See docs/live-validation.md for dates
+  and exact method boundaries. Private identities, links and test data are not distributed.
+- Real personal revocation/reconnection is mock-covered only. Real concurrent load,
+  two independent ChatGPT accounts, large-dataset/view acceptance and XLSX version-history
+  behavior remain unverified. Snapshots are not atomic CAS against external editors.
+- Complex document block edits, advanced field writes, full Base reconstruction and
+  international Lark support are outside this release. The project remains self-hosted.
 
-Only synthetic transport/OAuth/workbook tests have run. No live Feishu resource or app
-configuration was modified. Strict atomic CAS, complex document blocks and full Base
-reconstruction remain unsupported. See docs/changes.md for exact payloads and limitations.
+## 0.2.0rc1 — 2026-11-13 (historical pre-release)
 
-## 0.2.0 development candidate — unreleased
-
-- Add Feishu personal OAuth via the SDK proxy, with consent, PKCE, encrypted state,
-  refresh and reauthorization. Per-request user credentials never fall back to app identity.
-- Add --setup with hidden secret input and exclusive private config creation; preserve
-  --env-file, --doctor, existing application mode and opt-in guarded record creation.
-- Add read_document, get_spreadsheet_info, read_spreadsheet, read_excel_file and
-  resolve_resource for docx, online Sheets, uploaded .xlsx and Wiki resolution.
-- Preserve raw document blocks and record pages, use explicit cell windows and Excel row
-  cursors, reject oversized/encrypted/macro workbooks, and never execute formulas.
-- Add safe read transport retries, concurrency and attempt deadlines, FastMCP 4.1.6 with
-  a synchronized hash lock, and macOS/Windows onboarding CI.
-- Update three-language readmes and deployment/authentication guidance.
-
-Validation uses synthetic data, including the complete OAuth flow, refresh, revocation,
-concurrent user isolation, new read tools and workbook parsing. Real Feishu/ChatGPT
-browser acceptance is pending. No real resource is created or modified during development.
+The initial personal OAuth/read-tools candidate was distributed as `v0.2.0-rc.1`.
+That snapshot used synthetic validation and predates the guarded changes, later
+compatibility fixes and December browser acceptance included in 0.2.0.
+Its original release assets are preserved and are not replaced by this release.
 
 ## 0.1.1 — 2026-11-06
 

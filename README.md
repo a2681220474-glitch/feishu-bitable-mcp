@@ -2,15 +2,16 @@
 
 [English](README.en.md) | **简体中文** | [日本語](README.ja.md)
 
-> **开发候选 v0.2.0rc1：** 飞书个人授权、云文档、在线电子表格及云盘 Excel 读取。模拟授权测试已通过；开发分支另有[真实业务接口验收](docs/live-validation.md)，2026-12-02–03 已通过 ChatGPT 网页 OAuth 的四类资源读取、15 种受限变更及回读；两个真实飞书身份的私有资源及回执隔离已通过，真人撤销/重连等生命周期验收仍有待完成。已发布 v0.1.1 不包含这些新增能力。
-> **本分支后续开发（尚未发布）：** 新增四类资源的受限写入/创建，以及默认关闭的预览、确认与持久回执。详见[操作与边界](docs/changes.md)和[官方 API 核对](docs/write-api-review.md)。现有 `v0.2.0-rc.1` 安装包也不包含这部分更改。
+> **v0.2.0：** 飞书个人 OAuth、四类资源读取，以及默认关闭的受控写入/创建。[下载本版本](https://github.com/a2681220474-glitch/feishu-bitable-mcp/releases/tag/v0.2.0)，安装步骤见下方。
+> 380 项 Mock 测试通过；真实 ChatGPT OAuth 已验证四类读取、15 种受限操作及回读，以及两个飞书身份的私有资源和回执隔离。真人撤销/重连仅有 Mock 覆盖，真实并发与大表专项测试尚未完成。详见[验收记录](docs/live-validation.md)。
+> **写入边界：** 必须启用操作及资源白名单、预览和明确确认；XLSX 同文件覆盖仍是默认关闭的实验功能。详见[操作与边界](docs/changes.md)。
 >
 > **版本说明：** 当前仅支持 Feishu 中国版。Lark 国际版使用独立 API 域名和应用凭据，尚未在本项目中实现或验证；不能仅修改名称就声称兼容。两者的品牌关系不代表凭证与数据跨区域互通。
 
 [![CI](https://github.com/a2681220474-glitch/feishu-bitable-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/a2681220474-glitch/feishu-bitable-mcp/actions/workflows/ci.yml)
 
 通过飞书链接读取多维表格、云文档、在线电子表格和云盘 `.xlsx` 的轻量 Python MCP 服务。
-默认只读；开发分支可选开启按操作及资源白名单控制的预览/确认写入。
+默认只读；可选开启按操作及资源白名单控制的预览/确认写入。
 
 ## 开源使用与配置
 
@@ -22,14 +23,14 @@
 
 这个项目源于一个真实的使用场景：**把飞书多维表格链接直接发给 ChatGPT，让获得授权的 MCP 工具读取表结构与记录，辅助分析数据，而不必反复导出 Excel 或手工调用飞书 API。** 这是项目的目标场景，不意味着 v0.1.0 已重新完成 ChatGPT 网页端到端兼容性验证。
 
-- **当前开发分支已实现（Feishu 中国版，Mock 与专用资源接口验证）：** 四类资源读取；按需启用多维表格批量新增/更新和建 Base/表/基础字段、文档创建/文本块插入与替换、在线表格创建/工作表新增/值与公式/追加/基础格式、XLSX 创建上传和受限单元格修改。个人 OAuth 和应用身份均保留，写入先预览再确认。
+- **v0.2.0 已实现（Feishu 中国版）：** 四类资源读取；按需启用多维表格批量新增/更新和建 Base/表/基础字段、文档创建/文本块插入与替换、在线表格创建/工作表新增/值与公式/追加/基础格式、XLSX 创建上传和受限单元格修改。个人 OAuth 和应用身份均保留，写入先预览再确认。
 - **仍有限制：** 不支持复杂文档块编辑、全部字段类型、完整表重建或严格原子并发锁；XLSX 同 token 覆盖已在专用样本验证，仍为额外关闭的实验路径，不保证任意工作簿兼容。没有删除工具。
 - **Lark 国际版尚不支持：** 当前仅使用 `open.feishu.cn` API 与 `*.feishu.cn` Base 链接，不接受国际版域名或凭据。国际版需独立实现并验证后才能声明支持。
 
 公开版 v0.1.0 的自动化测试使用虚拟数据和 Mock API；曾成功读写真实飞书测试表的是**较早的私有原型**，不能等同于公开版已完成生产环境验收。
 
 这是社区项目，与飞书、Lark 或 OpenAI 没有官方隶属关系。首个公开版本为 `v0.1.0`，功能成熟度仍属早期。
-原型曾在 ChatGPT 网页端完成读取及固定测试表创建。2026-11-18 本开发分支又在独立测试资源完成 15 种操作的真实接口验证，使用验收专用的 CLI 用户授权传输桥；2026-12-02–03 又通过公网 ChatGPT OAuth 完成四类读取、15 种受限变更及回读；两轮测试的方法与范围分别记录，详见[方法与边界](docs/live-validation.md)。
+原型曾在 ChatGPT 网页端完成读取及固定测试表创建。2026-11-18 本项目在独立测试资源完成 15 种操作的真实接口验证，使用验收专用的 CLI 用户授权传输桥；2026-12-02–03 又通过公网 ChatGPT OAuth 完成四类读取、15 种受限变更及回读；两轮测试的方法与范围分别记录，详见[方法与边界](docs/live-validation.md)。
 
 ## 能力与边界
 
@@ -72,16 +73,18 @@ https://example.feishu.cn/base/DemoBaseToken0001?table=tblDemoTable01&view=vewDe
 
 ## 安装与启动
 
-需要 Python 3.11–3.13。下载包含此 README 的源码版本并进入项目目录；当前开发候选尚未发布正式版，稳定版 v0.1.1 不含新增工具。
+需要 Python 3.11–3.13。在自己的工作目录创建虚拟环境，然后从 GitHub Release 安装：
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install .
+python -m pip install "https://github.com/a2681220474-glitch/feishu-bitable-mcp/releases/download/v0.2.0/feishu_bitable_mcp-0.2.0-py3-none-any.whl"
 feishu-bitable-mcp --setup
 feishu-bitable-mcp --doctor
 feishu-bitable-mcp
 ```
+
+也可从 [v0.2.0 Release](https://github.com/a2681220474-glitch/feishu-bitable-mcp/releases/tag/v0.2.0) 下载源码包，解压后在项目目录运行 `python -m pip install .`。本项目未发布到 PyPI，请使用这里的 GitHub 下载地址。
 
 Windows PowerShell 激活：`.venv\Scripts\Activate.ps1`。向导询问自己的飞书 App ID、隐藏输入的 Secret 及公网 HTTPS `/mcp` 地址，创建私有 `.env`，不覆盖已有文件。
 
@@ -189,4 +192,4 @@ CI 同时验证哈希锁定安装和 `.[dev]` 独立解析安装，并运行 `pi
 
 ## English summary
 
-A self-hosted Python/FastMCP service for Feishu Bitable, docx documents, online spreadsheets and uploaded .xlsx files. Nine read tools preserve raw pages and explicit read windows. Feishu user OAuth is available in the development candidate; app identity and guarded optional record creation remain compatible. Streamable HTTP uses `/mcp`. Full synthetic consent/PKCE/read/refresh/revocation tests pass; ChatGPT browser OAuth reads across all four resource types and 15 bounded change operations passed on 2026-12-02–03. Two real Feishu identities passed private-resource and receipt isolation checks; real revocation/reconnection remains untested. See [English README](README.en.md).
+A self-hosted Python/FastMCP service for Feishu Bitable, docx documents, online spreadsheets and uploaded .xlsx files. Nine read tools preserve raw pages and explicit read windows. Feishu user OAuth is included in v0.2.0; app identity and guarded optional record creation remain compatible. Streamable HTTP uses `/mcp`. Full synthetic consent/PKCE/read/refresh/revocation tests pass; ChatGPT browser OAuth reads across all four resource types and 15 bounded change operations passed on 2026-12-02–03. Two real Feishu identities passed private-resource and receipt isolation checks; real revocation/reconnection remains untested. See [English README](README.en.md).

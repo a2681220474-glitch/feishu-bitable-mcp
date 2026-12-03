@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "feishu-bitable-mcp"
-version = "0.2.0rc1"
+version = "0.2.0"
 description = "Self-hosted Feishu MCP for Bitable, documents, spreadsheets and uploaded Excel files."
 readme = "README.md"
 requires-python = ">=3.11"

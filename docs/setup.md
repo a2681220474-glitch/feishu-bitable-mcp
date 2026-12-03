@@ -10,13 +10,15 @@
 
 ## 1. 安装
 
-下载当前源码版本并进入项目目录。需要 Python 3.11–3.13：
+需要 Python 3.11–3.13。在自己的工作目录创建虚拟环境，安装 v0.2.0：
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install .
+python -m pip install "https://github.com/a2681220474-glitch/feishu-bitable-mcp/releases/download/v0.2.0/feishu_bitable_mcp-0.2.0-py3-none-any.whl"
 ```
+
+也可从 [v0.2.0 Release](https://github.com/a2681220474-glitch/feishu-bitable-mcp/releases/tag/v0.2.0) 下载源码包，解压进入项目目录后用 `python -m pip install .` 安装。该版本不通过 PyPI 分发。
 
 Windows PowerShell 激活：`.venv\Scripts\Activate.ps1`。本项目不需要 OpenAI API Key。
 
