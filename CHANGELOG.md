@@ -13,7 +13,8 @@
 - Document live browser validation of all 15 bounded operations and two real Feishu
   identities: private-resource denial and actor-specific receipts. Expired previews
   and snapshot conflicts were rejected through the original OAuth connection.
-  Real personal revocation/reconnection remains deferred; no stable release is implied.
+  Real personal revocation/reconnection was not exercised and is not a merge gate;
+  it remains mock-covered only. No stable release is implied.
 
 ## Base and Wiki entrypoints — unreleased
 
