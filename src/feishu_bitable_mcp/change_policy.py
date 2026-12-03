@@ -117,6 +117,10 @@ def authorize(policy: dict, operation: str, url: str) -> Operation:
         raise BitableError("Unsupported change operation.")
     spec = OPERATIONS[operation]
     key = target_key(url, spec.target_kind)
-    if key not in {target_key(x, spec.target_kind) for x in policy.get(operation, [])}:
+    allowed = {target_key(x, spec.target_kind) for x in policy.get(operation, [])}
+    # A workbook grant already permits selecting any of its worksheets in payload.
+    # Allow the equivalent, more precise URL, without widening a sheet-only grant.
+    workbook_grant = spec.target_kind == "sheets" and key[2] and key[:2] + ("",) in allowed
+    if key not in allowed and not workbook_grant:
         raise BitableError("This operation and exact resource are not operator-authorized.")
     return spec

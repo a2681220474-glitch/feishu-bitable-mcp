@@ -2,7 +2,7 @@
 
 [English](README.en.md) | **简体中文** | [日本語](README.ja.md)
 
-> **开发候选 v0.2.0rc1：** 飞书个人授权、云文档、在线电子表格及云盘 Excel 读取。模拟授权测试已通过；开发分支另有[真实业务接口验收](docs/live-validation.md)，新版 ChatGPT 浏览器 OAuth 仍待验证。已发布 v0.1.1 不包含这些新增能力。
+> **开发候选 v0.2.0rc1：** 飞书个人授权、云文档、在线电子表格及云盘 Excel 读取。模拟授权测试已通过；开发分支另有[真实业务接口验收](docs/live-validation.md)，2026-12-02–03 已通过 ChatGPT 网页 OAuth 的四类资源读取、15 种受限变更及回读；两个真实飞书身份的私有资源及回执隔离已通过，真人撤销/重连等生命周期验收仍有待完成。已发布 v0.1.1 不包含这些新增能力。
 > **本分支后续开发（尚未发布）：** 新增四类资源的受限写入/创建，以及默认关闭的预览、确认与持久回执。详见[操作与边界](docs/changes.md)和[官方 API 核对](docs/write-api-review.md)。现有 `v0.2.0-rc.1` 安装包也不包含这部分更改。
 >
 > **版本说明：** 当前仅支持 Feishu 中国版。Lark 国际版使用独立 API 域名和应用凭据，尚未在本项目中实现或验证；不能仅修改名称就声称兼容。两者的品牌关系不代表凭证与数据跨区域互通。
@@ -29,7 +29,7 @@
 公开版 v0.1.0 的自动化测试使用虚拟数据和 Mock API；曾成功读写真实飞书测试表的是**较早的私有原型**，不能等同于公开版已完成生产环境验收。
 
 这是社区项目，与飞书、Lark 或 OpenAI 没有官方隶属关系。首个公开版本为 `v0.1.0`，功能成熟度仍属早期。
-原型曾在 ChatGPT 网页端完成读取及固定测试表创建。2026-11-18 本开发分支又在独立测试资源完成 15 种操作的真实接口验证，使用验收专用的 CLI 用户授权传输桥；这不等同于新版网页 OAuth 的端到端验收，详见[方法与边界](docs/live-validation.md)。
+原型曾在 ChatGPT 网页端完成读取及固定测试表创建。2026-11-18 本开发分支又在独立测试资源完成 15 种操作的真实接口验证，使用验收专用的 CLI 用户授权传输桥；2026-12-02–03 又通过公网 ChatGPT OAuth 完成四类读取、15 种受限变更及回读；两轮测试的方法与范围分别记录，详见[方法与边界](docs/live-validation.md)。
 
 ## 能力与边界
 
@@ -189,4 +189,4 @@ CI 同时验证哈希锁定安装和 `.[dev]` 独立解析安装，并运行 `pi
 
 ## English summary
 
-A self-hosted Python/FastMCP service for Feishu Bitable, docx documents, online spreadsheets and uploaded .xlsx files. Nine read tools preserve raw pages and explicit read windows. Feishu user OAuth is available in the development candidate; app identity and guarded optional record creation remain compatible. Streamable HTTP uses `/mcp`. Full synthetic consent/PKCE/read/refresh/revocation tests pass; live Feishu/ChatGPT browser acceptance is pending. See [English README](README.en.md).
+A self-hosted Python/FastMCP service for Feishu Bitable, docx documents, online spreadsheets and uploaded .xlsx files. Nine read tools preserve raw pages and explicit read windows. Feishu user OAuth is available in the development candidate; app identity and guarded optional record creation remain compatible. Streamable HTTP uses `/mcp`. Full synthetic consent/PKCE/read/refresh/revocation tests pass; ChatGPT browser OAuth reads across all four resource types and 15 bounded change operations passed on 2026-12-02–03. Two real Feishu identities passed private-resource and receipt isolation checks; real revocation/reconnection remains untested. See [English README](README.en.md).

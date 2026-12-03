@@ -271,6 +271,46 @@ def test_policy_has_no_deletion_or_raw_routes():
         target_key(DOC.replace("example.feishu.cn", "feishu.cn.evil.example"), "docx")
 
 
+@pytest.mark.parametrize(
+    "operation", ["sheets.write_cells", "sheets.append_cells", "sheets.format_cells"]
+)
+def test_workbook_policy_accepts_a_narrower_url_but_sheet_policy_cannot_expand(operation):
+    assert authorize({operation: [BOOK]}, operation, SHEET) is OPERATIONS[operation]
+    with pytest.raises(BitableError, match="not operator-authorized"):
+        authorize(
+            {operation: [BOOK]}, operation, SHEET.replace("SheetDemoToken01", "OtherBook0001")
+        )
+    with pytest.raises(BitableError, match="not operator-authorized"):
+        authorize({operation: [SHEET]}, operation, BOOK)
+    with pytest.raises(BitableError, match="not operator-authorized"):
+        authorize({operation: [SHEET]}, operation, SHEET.replace("demo01", "other01"))
+
+
+@pytest.mark.parametrize(
+    "operation,payload",
+    [
+        ("sheets.write_cells", {"range": "A1:B1", "values": [[1, 2]]}),
+        ("sheets.append_cells", {"range": "A1:B1", "values": [[1, 2]]}),
+        ("sheets.format_cells", {"range": "A1:B1", "style": {"font": {"bold": True}}}),
+    ],
+)
+async def test_workbook_grant_keeps_selected_url_sheet_bound_through_commit(
+    api_context, operation, payload
+):
+    api, state, path = api_context
+    settings = replace(api.settings, enable_changes=True, change_policy={operation: [BOOK]})
+    engine = ChangeEngine(settings, ChangeAdapters(api), ChangeStore(str(path / "receipts.db")))
+    with pytest.raises(BitableError, match="cannot escape"):
+        await engine.prepare(operation, SHEET, payload | {"sheet_id": "other01"}, "wrong-sheet-01")
+    assert not state["writes"]
+    plan = await engine.prepare(operation, SHEET, payload, "narrow-sheet-01")
+    result = await engine.commit(plan["plan_id"], plan["confirmation_digest"], True)
+    assert result["status"] == "succeeded"
+    assert len(state["writes"]) == 1
+    body = state["writes"][0][1]
+    assert (body.get("valueRange") or body["appendStyle"])["range"] == "demo01!A1:B1"
+
+
 async def test_mcp_preview_commit_and_status_roundtrip(api_context):
     from fastmcp import Client
     from fastmcp.exceptions import ToolError

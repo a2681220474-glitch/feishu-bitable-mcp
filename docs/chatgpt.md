@@ -8,10 +8,10 @@
 
 飞书应用的回调填写自己服务的 `/auth/callback`。ChatGPT 客户端回调由 SDK 处理，并限制在 ChatGPT 域名，不能把两个回调地址混淆。
 
-自动刷新失效、用户撤销或企业策略变化时，在 ChatGPT 重新连接并登录；代码不会改用应用身份读取。用户模式的工具全部只读，实际数据范围由飞书权限控制。
+自动刷新失效、用户撤销或企业策略变化时，在 ChatGPT 重新连接并登录；代码不会改用应用身份读取。用户模式默认只读；启用[预览/确认写入](changes.md)后，仍受实际授予 Scope、操作/资源白名单和用户确认约束。
 
 ## 验证与限制
 
-模拟测试覆盖完整客户端授权、同意、PKCE、MCP 读取、刷新、撤销后拒绝和并发身份隔离。真实飞书/ChatGPT 浏览器验收待完成。仅服务启动或 doctor 配置检查通过，不能视为真实授权成功。
+模拟测试覆盖完整客户端授权、同意、PKCE、MCP 读取、刷新、撤销后拒绝和并发身份隔离。2026-12-02–03 已通过真实飞书/ChatGPT 浏览器 OAuth 四类读取、15 种受限变更与回读；第二飞书身份的非共享资源拒绝及回执隔离通过；跨日续期有时间证据，真人撤销/重连仍需专项验收，见[验收记录](live-validation.md)。仅服务启动或 doctor 配置检查通过，不能视为真实授权成功。
 
 参考：[OpenAI Authentication](https://developers.openai.com/plugins/build/auth)、[FastMCP OAuth Proxy](https://gofastmcp.com/servers/auth/oauth-proxy)、[飞书用户凭证](https://open.feishu.cn/document/authentication-management/access-token/get-user-access-token)。
