@@ -1,5 +1,20 @@
 # Changelog
 
+## Browser acceptance and worksheet targets — unreleased
+
+- Fix false write-policy rejection when an authorized workbook URL is narrowed to
+  one of its worksheets with `sheet=`. Sheet-only grants cannot widen to a workbook,
+  another worksheet, or another workbook; the payload stays bound to the selected sheet.
+- Add six regression cases covering values, append and formatting through confirmation
+  and dispatch, including rejection of mismatched worksheet IDs before any write.
+- Refresh the three README translations and onboarding/validation documentation with
+  dated browser OAuth evidence. Add a deployment acceptance checklist distinguishing
+  Mock coverage, actual resource operations, identity lifecycle and two-user testing.
+- Document live browser validation of all 15 bounded operations and two real Feishu
+  identities: private-resource denial and actor-specific receipts. Expired previews
+  and snapshot conflicts were rejected through the original OAuth connection.
+  Real personal revocation/reconnection remains deferred; no stable release is implied.
+
 ## Base and Wiki entrypoints — unreleased
 
 - Accept bare Base roots and Wiki Base links in Bitable read tools. List accessible
