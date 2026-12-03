@@ -12,6 +12,6 @@
 
 ## 验证与限制
 
-模拟测试覆盖完整客户端授权、同意、PKCE、MCP 读取、刷新、撤销后拒绝和并发身份隔离。2026-12-02–03 已通过真实飞书/ChatGPT 浏览器 OAuth 四类读取、15 种受限变更与回读；第二飞书身份的非共享资源拒绝及回执隔离通过；跨日续期有时间证据，真人撤销/重连仍需专项验收，见[验收记录](live-validation.md)。仅服务启动或 doctor 配置检查通过，不能视为真实授权成功。
+模拟测试覆盖完整客户端授权、同意、PKCE、MCP 读取、刷新、撤销后拒绝和并发身份隔离。2026-12-02–03 已通过真实飞书/ChatGPT 浏览器 OAuth 四类读取、15 种受限变更与回读；第二飞书身份的非共享资源拒绝及回执隔离通过；跨日续期有时间证据，真人撤销/重连仅有 Mock 覆盖，未作真实验收，见[验收记录](live-validation.md)。仅服务启动或 doctor 配置检查通过，不能视为真实授权成功。
 
 参考：[OpenAI Authentication](https://developers.openai.com/plugins/build/auth)、[FastMCP OAuth Proxy](https://gofastmcp.com/servers/auth/oauth-proxy)、[飞书用户凭证](https://open.feishu.cn/document/authentication-management/access-token/get-user-access-token)。
